@@ -1,0 +1,105 @@
+/* ---------- Toggle button ---------- */
+#codo-max-btn {
+  position: fixed;
+  /* Normal mode: just below the top bar, so it doesn't cover your avatar */
+  top: calc(max(7vh, 50px) + 10px);
+  right: 18px;
+  z-index: 99999;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 46px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(58deg, #ffac06 16%, #ffd54e 92%);
+  box-shadow: 0 0 0 4px rgba(255, 172, 6, 0.35), 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s, box-shadow 0.15s, top 0.3s;
+}
+#codo-max-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px rgba(255, 172, 6, 0.5), 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+/* Maximized mode: the top bar is gone, so move to the very top */
+html.codo-max #codo-max-btn { top: 10px; }
+
+/* Hover tooltip (shown to the left of the button) */
+#codo-max-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-shadow: none;
+  color: #fff;
+  background: rgb(44, 36, 77);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+#codo-max-btn:hover::after,
+#codo-max-btn:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ---------- Maximized mode (html.codo-max) ---------- */
+
+/* 1. Hide top bar */
+html.codo-max #root nav { display: none !important; }
+
+/* 2. Hide sidebar */
+html.codo-max [aria-label="Sidebar"] { display: none !important; }
+
+/* 3. Hide bottom bar (the  <  topics  >  strip) */
+html.codo-max [aria-label="Questionnaire View"] > div[dir="ltr"]:last-child {
+  display: none !important;
+}
+
+/* Remove outer page padding */
+html.codo-max #root .MuiGrid-container.css-tuxzvu {
+  padding: 4px !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Main column and its children take the full width */
+html.codo-max .MuiGrid-direction-xs-column.css-1wkwmmc {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-basis: 100% !important;
+}
+html.codo-max [aria-label="Task Header"] { width: 100% !important; }
+
+/* Main panel fills the screen */
+html.codo-max [aria-label="Questionnaire View"] {
+  width: 100% !important;
+  height: calc(100vh - 6vh - 12px) !important;
+  padding: 10px !important;
+}
+
+/* Slimmer question-number bar (1 2 3 ... 13): frees vertical space for the code */
+html.codo-max [aria-label="Questionnaire View"] > div:nth-child(1) {
+  padding: 5px 10px !important;
+}
+
+/* 4. Make the code area bigger: wider column, taller editor */
+html.codo-max [aria-label="Questionnaire View"] div[style*="width: 60%"] {
+  width: 70% !important;
+}
+html.codo-max [aria-label="Questionnaire View"] div[style*="width: 40%"] {
+  width: 30% !important;
+}
+html.codo-max [aria-label="Questionnaire View"] .bg-content1[style*="height: 70%"] {
+  height: 78% !important;
+}

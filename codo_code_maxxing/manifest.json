@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "codo_code_maxxing",
+  "version": "1.2",
+  "description": "One click hides CODO's top bar, sidebar and bottom bar and gives the code editor the whole screen.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["monaco-tweaks.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ]
+}
