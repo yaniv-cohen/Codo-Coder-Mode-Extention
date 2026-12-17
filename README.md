@@ -7,9 +7,9 @@ Click one button and the top bar, sidebar and bottom bar disappear, the task pan
 > ⚠️ Unofficial. This project is not affiliated with or endorsed by CODO. It only changes how the page looks in your own browser.
 
 ## ✨ Features
-  ###After:
-    ![Screenshot of app](<img width="1918" height="1041" alt="image" src="https://github.com/user-attachments/assets/67287cf1-6474-419e-a680-ad1972502e85" />
-)
+
+### 📸 After
+<img width="1918" height="1041" alt="codo_code_maxxing in maximize mode" src="https://github.com/user-attachments/assets/67287cf1-6474-419e-a680-ad1972502e85" />
 
 ### 📐 Maximize mode (toggle with the button or **Alt+M**)
 - 🙈 Hides the top navigation bar, the sidebar and the bottom topics bar
