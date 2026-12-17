@@ -9,7 +9,7 @@ Click one button and the top bar, sidebar and bottom bar disappear, the task pan
 ## ✨ Features
 
 ### 📸 After
-<img width="1918" height="1041" alt="codo_code_maxxing in maximize mode" src="https://github.com/user-attachments/assets/67287cf1-6474-419e-a680-ad1972502e85" />
+<img width="1919" height="1043" alt="image" src="https://github.com/user-attachments/assets/0c287f5f-e99e-4633-b8f2-a122ff1b14a7" />
 
 ### 📐 Maximize mode (toggle with the button or **Alt+M**)
 - 🙈 Hides the top navigation bar, the sidebar and the bottom topics bar
